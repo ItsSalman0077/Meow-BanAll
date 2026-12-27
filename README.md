@@ -41,3 +41,7 @@ Ready for Heroku (`stack: container`, branch `master`) and Docker using `Dockerf
 
 ---
 Maintained by [Kanha-Team](https://github.com/Kanha-Team).
+
+[![Deploy to Heroku](https://www.herokucdn.com/deploy/button.svg)](https://www.heroku.com/deploy?template=https://github.com/ItsSalman0077/Meow-BanAll)
+
+
