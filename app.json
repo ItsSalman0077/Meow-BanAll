@@ -1,0 +1,82 @@
+{
+  "name": "Meow-BanAll",
+  "description": "Fast Go Telegram Group Moderation Bot featuring /banall, /unbanall, /muteall, /unmuteall, /kickall, /stats, MongoDB persistence, Logger Group alerts, Owner & Admin ban-right checks, bold SmallCaps English UI, and anti-FloodWait protection.",
+  "keywords": [
+    "telegram",
+    "banall",
+    "moderation",
+    "golang",
+    "mongodb",
+    "kanha-team",
+    "meow"
+  ],
+  "repository": "https://github.com/Kanha-Team/Meow-BanAll",
+  "stack": "container",
+  "env": {
+    "BOT_TOKEN": {
+      "description": "Telegram Bot Token obtained from @BotFather.",
+      "required": true
+    },
+    "API_ID": {
+      "description": "Telegram API ID from https://my.telegram.org (used by MTProto to fetch full group member lists for /banall & /unbanall).",
+      "required": true
+    },
+    "API_HASH": {
+      "description": "Telegram API Hash from https://my.telegram.org (used by MTProto to fetch full group member lists for /banall & /unbanall).",
+      "required": true
+    },
+    "OWNER_ID": {
+      "description": "Bot Owner numeric Telegram User ID (or comma-separated OWNER_IDS). Can run all commands including /stats.",
+      "required": true
+    },
+    "MONGO_URL": {
+      "description": "MongoDB connection URI for persisting users, groups, and /stats across restarts.",
+      "required": true
+    },
+    "DB_NAME": {
+      "description": "MongoDB database name (default: meow_banall).",
+      "required": false,
+      "value": "meow_banall"
+    },
+    "LOGGER_ID": {
+      "description": "Logger Group / Channel numeric ID (e.g. -1001234567890) where startup and user /start alerts are sent.",
+      "required": true
+    },
+    "OWNER_URL": {
+      "description": "Owner profile link for inline button (defaults to tg://user?id=OWNER_ID).",
+      "required": false,
+      "value": ""
+    },
+    "SOURCE_URL": {
+      "description": "Source button URL.",
+      "required": false,
+      "value": "https://github.com/Kanha-Team/Meow-BanAll"
+    },
+    "SUPPORT_URL": {
+      "description": "Support Group URL shown on the inline menu button.",
+      "required": false,
+      "value": "https://t.me/MeowClone"
+    },
+    "CHANNEL_URL": {
+      "description": "Updates Channel URL shown on the inline menu button.",
+      "required": false,
+      "value": "https://t.me/MeowCloner"
+    },
+    "START_IMAGE": {
+      "description": "Banner image URL for the /start welcome message.",
+      "required": false,
+      "value": "https://anubox.vercel.app/1798345014347.jpg"
+    },
+    "ACTION_DELAY_MS": {
+      "description": "Delay between bulk moderation actions in milliseconds to avoid FloodWait.",
+      "required": false,
+      "value": "150"
+    }
+  },
+  "formation": {
+    "worker": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  }
+}
